@@ -18,6 +18,7 @@ This repo contains my shell, Hyprland, Waybar, Quickshell, Rofi, theming, and ut
 - Theming: `.config/gtk-3.0`, `.config/gtk-4.0`, `.config/matugen`, `.config/qt6ct`, `.config/xsettingsd`
 - ML4W settings: `.config/ml4w` (launchers, screenshot settings, colors, wallpaper)
 - Extra components: `.config/quickshell`, `.config/waypaper`, `.config/sidepad`, `.config/vim`
+- Login screen: `kasumi-greeter/` (backup copies of the kasumi greeter, greetd and login-screen monitor/keyboard configs)
 
 ## Screenshots
 
@@ -96,6 +97,40 @@ Flatpak is removed from this setup (no Flatpak apps/runtimes installed):
 - Waybar launchers call local **`ml4w-dotfiles-settings`** and Quickshell IPC (**`qs ipc call sidebar/welcome/calendar/power toggle`**) instead of `flatpak run com.ml4w.*`.
 - ML4W update scripts (`ml4w-install-system-updates`, `installupdates.sh`) only run `flatpak update` if the `flatpak` command exists.
 - `.gitignore` excludes temporary/backup files and AI/agentic assistant files (`.claude/`, `CLAUDE.md`, `AGENTS.md`, `.cursor/`, etc.).
+
+### Login screen (kasumi on greetd)
+
+The login manager is the Quickshell greeter from [Sam1624/kasumi](https://github.com/Sam1624/kasumi) run by `greetd` on tty1 (`ly@tty2` is disabled; the `ly` package is kept for rollback). It replaces only the login screen — the desktop UI and keybindings are unchanged.
+
+Backed-up config files in `kasumi-greeter/`:
+
+| Repo file | Live path | Purpose |
+| --- | --- | --- |
+| `config.json` | `/var/lib/kasumi-greeter/config.json` | Theme `kasumi`, user `parvezdev`, session `hyprland` |
+| `local.lua` | `/etc/kasumi-greeter/local.lua` | Login-screen keyboard layout and monitor setup |
+| `greetd-config.toml` | `/etc/greetd/config.toml` | greetd runs `/usr/share/kasumi-greeter/greeter/launch.sh` as `greeter` |
+
+Restore a config file, for example:
+
+```bash
+sudo install -Dm644 kasumi-greeter/greetd-config.toml /etc/greetd/config.toml
+sudo install -Dm644 kasumi-greeter/local.lua /etc/kasumi-greeter/local.lua
+sudo install -Dm644 kasumi-greeter/config.json /var/lib/kasumi-greeter/config.json
+```
+
+Rollback to `ly` and check logs:
+
+```bash
+~/.mydotfiles/kasumi/scripts/greeter.sh disable
+sudo systemctl enable ly@tty2.service
+sudo reboot
+
+~/.mydotfiles/kasumi/scripts/greeter.sh status
+journalctl -b -t kasumi-greeter
+journalctl -b -u greetd
+```
+
+Note: kasumi logs a Quickshell warning when `quickshell` was built against a different Qt minor version than the installed one; rebuild `quickshell` if the greeter crashes on boot (greetd auto-restarts it, and falls back to `agreety` after two failures).
 
 ## Keybindings
 
