@@ -92,9 +92,11 @@ fi
 echo
 
 # Flatpak
-echo ":: Searching for Flatpak updates..."
-flatpak update
-echo
+if command -v flatpak >/dev/null 2>&1; then
+    echo ":: Searching for Flatpak updates..."
+    flatpak update
+    echo
+fi
 
 # Reload Waybar
 pkill -RTMIN+1 waybar

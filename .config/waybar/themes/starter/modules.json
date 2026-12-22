@@ -113,7 +113,7 @@
     // Settings
     "custom/settings": {
         "format": "",
-        "on-click": "flatpak run com.ml4w.settings",
+        "on-click": "ml4w-dotfiles-settings",
         "tooltip": false
     },
 
@@ -140,8 +140,8 @@
 
     // ML4W Welcome App
     "custom/ml4w-welcome": {
-        "on-click": "flatpak run com.ml4w.sidebar",
-        "on-click-right": "flatpak run com.ml4w.welcome",
+        "on-click": "qs ipc call sidebar toggle",
+        "on-click-right": "qs ipc call welcome toggle",
         "format": " ",
         "tooltip-format": "Open Sidebar"
     },
@@ -188,7 +188,7 @@
     // Clock
     "clock": {
         "format": "{:%H:%M %a}",
-        "on-click": "flatpak run com.ml4w.calendar",
+        "on-click": "qs ipc call calendar toggle",
         "tooltip": false
     },
 
